@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naturalize - Produtos Naturais</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-content">
+            <div class="brand-container" onclick="mostrarHome()">
+                <img src="img/logo.png" alt="Logo Naturalize" class="logo-img">
+                <span class="brand-text">Naturalize</span>
+            </div>
+
+            <div class="menu-icon" onclick="toggleMenu()">
+                <span class="material-icons">menu</span>
+            </div>
+
+            <ul class="nav-links" id="navLinks">
+                <li onclick="mostrarHome()">Início</li>
+                <li onclick="mostrarLogin()" id="btnAcessoAdmin" class="destaque-admin">Área Admin</li>
+            </ul>
+        </div>
+    </nav>
+
+    <header id="hero-section" class="hero">
+        <div class="hero-overlay">
+            <h1>Naturalize</h1>
+            <p>"Ser saudável é uma escolha"</p>
+        </div>
+    </header>
+
+    <div id="login-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close" onclick="fecharLogin()">&times;</span>
+            <h2>Área Restrita</h2>
+            <input type="text" id="loginUser" placeholder="Usuário">
+            <input type="password" id="loginPass" placeholder="Senha">
+            <button onclick="fazerLogin()">Entrar</button>
+        </div>
+    </div>
+
+    <section id="admin-panel" class="container hidden admin-box">
+        <div class="admin-header">
+            <h2>⚙️ Painel Administrativo</h2>
+            <button onclick="sair()" class="btn-logout">Sair</button>
+        </div>
+
+        <div class="admin-tabs">
+            <button onclick="mostrarAbaAdmin('produtos')" class="active">📦 Produtos</button>
+            <button onclick="mostrarAbaAdmin('usuarios')">busts_in_silhouette Usuários</button>
+        </div>
+
+        <div id="admin-produtos" class="admin-content">
+            <h3>Cadastrar/Editar Produto</h3>
+            <form id="formProduto">
+                <input type="text" id="prodNome" placeholder="Nome do Produto" required>
+                <select id="prodCategoria"></select> <textarea id="prodDesc" placeholder="Descrição"
+                    required></textarea>
+                <input type="text" id="prodUso" placeholder="Forma de uso (opcional)">
+                <label>Foto do Produto:</label>
+                <input type="file" id="prodImg" accept="image/*">
+                <button type="submit">Cadastrar Produto</button>
+            </form>
+        </div>
+
+        <div id="admin-usuarios" class="admin-content hidden">
+            <h3>Gerenciar Usuários</h3>
+            <div class="add-user-box">
+                <input type="text" id="novoUser" placeholder="Novo Usuário">
+                <input type="password" id="novoPass" placeholder="Nova Senha">
+                <button onclick="adicionarUsuario()" class="btn-secondary">Adicionar Admin</button>
+            </div>
+            <ul id="lista-usuarios"></ul>
+        </div>
+    </section>
+
+    <main class="container">
+
+        <div id="view-home">
+            <h2 class="section-title">Nossas Seções</h2>
+            <div class="grid-categorias" id="gridCategorias">
+            </div>
+        </div>
+
+        <div id="view-produtos" class="hidden">
+            <button class="btn-voltar" onclick="mostrarHome()">⬅ Voltar para Categorias</button>
+            <h2 id="titulo-categoria-atual" class="section-title">Produtos</h2>
+            <div id="vitrine" class="grid-produtos">
+            </div>
+        </div>
+
+    </main>
+
+    <a href="https://wa.me/5591991590292" class="whatsapp-float" target="_blank">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+        <span>Fale Conosco</span>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

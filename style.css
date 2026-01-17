@@ -1,0 +1,556 @@
+/* =========================================
+   1. CORES E VARIÁVEIS (PALETA NATURALIZE)
+   ========================================= */
+:root {
+    /* Cores extraídas da imagem enviada */
+    --primary: #566235;
+    /* Dark Olive Green (Cabeçalho, Títulos principais) */
+    --primary-dark: #31402e;
+    /* Kombu Green (Textos, Rodapé, Menu Mobile) */
+    --secondary: #c3bfad;
+    /* Dark Vanilla (Detalhes, Bordas suaves) */
+    --accent: #8a4d1f;
+    /* Russet (Laranja/Marrom para botões de destaque e hover) */
+
+    /* Cores de Fundo e Texto */
+    --bg: #fdfcf5;
+    /* Creme bem suave (derivado do Vanilla) para o fundo */
+    --card-bg: #ffffff;
+    /* Branco para os cards */
+    --text: #31402e;
+    /* Usando o Kombu Green para texto (mais suave que preto) */
+    --white: #ffffff;
+
+    /* Funcionais */
+    --danger: #e53935;
+    /* Vermelho para excluir */
+    --success: #25d366;
+    /* Verde WhatsApp */
+}
+
+/* =========================================
+   2. RESET E ESTILOS GERAIS
+   ========================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    padding-bottom: 80px;
+    /* Espaço para não cobrir o botão do WhatsApp */
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 15px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* =========================================
+   3. NAVEGAÇÃO (NAVBAR)
+   ========================================= */
+.navbar {
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 10px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 10px rgba(86, 98, 53, 0.3);
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Logo e Nome da Marca */
+.brand-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.logo-img {
+    height: 50px;
+    width: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--secondary);
+    background: var(--white);
+}
+
+.brand-text {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: var(--secondary);
+    letter-spacing: 1px;
+}
+
+/* Menu Desktop */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.nav-links li {
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 500;
+    color: var(--white);
+    font-size: 1rem;
+}
+
+.nav-links li:hover {
+    color: var(--secondary);
+}
+
+.destaque-admin {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 6px 15px;
+    border-radius: 20px;
+    border: 1px solid var(--secondary);
+    font-size: 0.9rem !important;
+}
+
+/* Menu Mobile (Ícone e Sidebar) */
+.menu-icon {
+    display: none;
+    cursor: pointer;
+    color: var(--secondary);
+}
+
+@media (max-width: 768px) {
+    .brand-text {
+        font-size: 1.2rem;
+    }
+
+    /* Diminui nome no celular */
+
+    .menu-icon {
+        display: block;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 70px;
+        right: -100%;
+        width: 75%;
+        height: 100vh;
+        background: var(--primary-dark);
+        flex-direction: column;
+        padding: 30px;
+        transition: 0.4s ease-in-out;
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
+        align-items: flex-start;
+    }
+
+    .nav-links.active {
+        right: 0;
+    }
+
+    .nav-links li {
+        font-size: 1.2rem;
+        border-bottom: 1px solid rgba(195, 191, 173, 0.1);
+        padding: 15px 0;
+        width: 100%;
+    }
+}
+
+/* =========================================
+   4. HERO SECTION (CABEÇALHO HOME)
+   ========================================= */
+.hero {
+    /* Fundo com imagem + sobreposição escura esverdeada */
+    background: linear-gradient(rgba(49, 64, 46, 0.75), rgba(49, 64, 46, 0.75)), url('https://images.unsplash.com/photo-1615485290382-441e4d049cb5?q=80&w=1000');
+    background-size: cover;
+    background-position: center;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-bottom: 30px;
+    border-radius: 0 0 30px 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.hero-overlay {
+    padding: 20px;
+    max-width: 700px;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+    color: var(--white);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hero p {
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--secondary);
+    font-weight: 300;
+}
+
+/* =========================================
+   5. COMPONENTES VISUAIS (Títulos e Cards)
+   ========================================= */
+.section-title {
+    text-align: center;
+    margin: 30px 0 25px;
+    color: var(--primary);
+    font-size: 2rem;
+    font-weight: 700;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--accent);
+    /* Tracinho Russet */
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+/* Grid de Categorias (Home) */
+.grid-categorias {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card-categoria {
+    background: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(86, 98, 53, 0.1);
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    height: 160px;
+    border: 1px solid transparent;
+}
+
+.card-categoria:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(138, 77, 31, 0.2);
+    border-color: var(--accent);
+}
+
+.card-categoria img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.65);
+    /* Escurece a imagem para o texto aparecer */
+    transition: 0.3s;
+}
+
+.card-categoria:hover img {
+    filter: brightness(0.5);
+}
+
+.card-categoria span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--white);
+    font-size: 1.4rem;
+    font-weight: bold;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.8);
+    text-align: center;
+    width: 90%;
+}
+
+/* =========================================
+   6. VITRINE DE PRODUTOS
+   ========================================= */
+.btn-voltar {
+    background: transparent;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    padding: 8px 20px;
+    margin-bottom: 20px;
+    cursor: pointer;
+    border-radius: 20px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-voltar:hover {
+    background: rgba(86, 98, 53, 0.1);
+}
+
+.grid-produtos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 15px;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #eee;
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 15px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.card h3 {
+    font-size: 1.1rem;
+    color: var(--primary);
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.card p {
+    font-size: 0.9rem;
+    color: #555;
+    flex-grow: 1;
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+.label {
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: var(--primary);
+    background: rgba(86, 98, 53, 0.1);
+    padding: 3px 8px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+/* =========================================
+   7. ÁREA ADMIN E FORMULÁRIOS
+   ========================================= */
+.admin-box {
+    background: var(--white);
+    border-left: 5px solid var(--primary);
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.admin-tabs {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 20px;
+}
+
+.admin-tabs button {
+    background: #f1f1f1;
+    color: #666;
+    border-radius: 5px 5px 0 0;
+    padding: 10px 15px;
+    width: auto;
+}
+
+.admin-tabs button.active {
+    background: var(--primary);
+    color: white;
+}
+
+/* Inputs e Botões */
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 5px rgba(86, 98, 53, 0.3);
+}
+
+button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    cursor: pointer;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 1rem;
+    margin-top: 5px;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background: var(--primary-dark);
+}
+
+/* Botões Específicos */
+.btn-edit {
+    background: var(--accent);
+    color: white;
+    font-size: 0.9rem;
+    padding: 8px;
+}
+
+.btn-edit:hover {
+    background: #6d3b16;
+}
+
+.btn-delete {
+    background: var(--danger);
+    color: white;
+    font-size: 0.9rem;
+    padding: 8px;
+}
+
+.btn-delete:hover {
+    background: #c62828;
+}
+
+.btn-logout {
+    background: #757575;
+    width: auto;
+    padding: 5px 20px;
+    font-size: 0.9rem;
+}
+
+.btn-secondary {
+    background: var(--secondary);
+    color: var(--primary-dark);
+}
+
+/* =========================================
+   8. MODAL (LOGIN)
+   ========================================= */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(49, 64, 46, 0.9);
+    /* Fundo escuro esverdeado */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.modal-content {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 350px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.modal-content h2 {
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.close {
+    float: right;
+    font-size: 28px;
+    cursor: pointer;
+    color: #999;
+}
+
+.close:hover {
+    color: var(--danger);
+}
+
+/* =========================================
+   9. WHATSAPP FLUTUANTE
+   ========================================= */
+.whatsapp-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--success);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 50px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    font-weight: bold;
+    transition: transform 0.3s;
+}
+
+.whatsapp-float img {
+    width: 24px;
+    height: 24px;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.05);
+    background: #1ebe57;
+}
+
+/* Ajustes Finais Responsividade */
+@media (min-width: 768px) {
+    .grid-produtos {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+
+    .card img {
+        height: 200px;
+    }
+}
